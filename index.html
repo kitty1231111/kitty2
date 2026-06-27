@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每一迹 - 记录美好生活</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=PingFang+SC:wght@300;400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="login-container" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>每一迹</h1>
+                <p>生活值得你记录</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> 手机号</label>
+                    <input type="tel" id="login-phone" placeholder="请输入手机号" maxlength="11">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> 密码</label>
+                    <input type="password" id="login-password" placeholder="请输入密码">
+                </div>
+                <button class="login-btn" onclick="handleLogin()">登 录</button>
+                <button class="register-btn" onclick="showRegisterForm()">注 册</button>
+            </div>
+            </div>
+        <div id="register-modal" class="register-modal">
+            <div class="register-card">
+                <div class="modal-header">
+                    <button class="close-btn" onclick="closeRegisterModal()">&times;</button>
+                    <h3>用户注册</h3>
+                </div>
+                <div class="register-form">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> 昵称</label>
+                        <input type="text" id="register-nickname" placeholder="请输入昵称">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> 手机号</label>
+                        <input type="tel" id="register-phone" placeholder="请输入手机号" maxlength="11">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> 密码</label>
+                        <input type="password" id="register-password" placeholder="请输入密码">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> 确认密码</label>
+                        <input type="password" id="register-confirm-password" placeholder="请再次输入密码">
+                    </div>
+                    <button class="register-submit-btn" onclick="handleRegister()">注 册</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="particles-container" class="particles-container"></div>
+    <div id="app-container" class="app-container">
+        <header class="top-nav">
+            <div class="nav-left">
+                <i class="fas fa-chevron-left exit-btn" onclick="handleExit()"></i>
+                <span class="app-title">每一迹</span>
+            </div>
+            <div class="nav-right">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-cog" onclick="showSettingsModal()"></i>
+                <i class="fas fa-gamepad" onclick="showPixelCollection()"></i>
+            </div>
+        </header>
+
+        <nav class="tab-bar">
+            <div class="tab active" data-section="home">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </div>
+            <div class="tab" data-section="countdown">
+                <i class="fas fa-clock"></i>
+                <span>倒数日</span>
+            </div>
+            <div class="tab" data-section="subscription">
+                <i class="fas fa-receipt"></i>
+                <span>订阅</span>
+            </div>
+            <div class="tab" data-section="plan">
+                <i class="fas fa-list-check"></i>
+                <span>计划</span>
+            </div>
+            <div class="tab" data-section="daily">
+                <i class="fas fa-book-open"></i>
+                <span>日常</span>
+            </div>
+            <div class="tab" data-section="assets">
+                <i class="fas fa-wallet"></i>
+                <span>资产</span>
+            </div>
+            <div class="tab" data-section="life">
+                <i class="fas fa-check-circle"></i>
+                <span>打卡</span>
+            </div>
+            <div class="tab" onclick="showGameModal()">
+                <i class="fas fa-gamepad"></i>
+                <span>游戏</span>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section id="home" class="section active">
+                <div class="home-header">
+                    <div class="greeting">
+                        <h1>每一迹</h1>
+                        <p>生活值得你记录</p>
+                    </div>
+                </div>
+                <div id="weather-card" class="weather-card"></div>
+                <div id="lucky-card" class="lucky-card"></div>
+                <div id="home-list" class="home-list"></div>
+            </section>
+            <section id="countdown" class="section">
+                <div class="section-header">
+                    <h2>倒数日</h2>
+                    <button class="add-btn" onclick="showCountdownModal()">+ 添加</button>
+                </div>
+                <div id="countdown-list" class="countdown-list"></div>
+            </section>
+
+            <section id="assets" class="section">
+                <div class="section-header">
+                    <h2>资产</h2>
+                    <button class="add-btn" onclick="showAssetModal()">+ 添加</button>
+                </div>
+                <div class="total-value">
+                    <span class="label">总资产价值</span>
+                    <span class="value">¥<span id="total-assets">0</span></span>
+                </div>
+                <div id="assets-list" class="card-grid"></div>
+            </section>
+
+            <section id="life" class="section">
+                <div class="section-header">
+                    <h2>打卡记录</h2>
+                    <button class="add-btn" onclick="showLifeModal()">+ 添加</button>
+                </div>
+                <div id="life-list" class="card-grid"></div>
+            </section>
+
+            <section id="daily" class="section">
+                <div class="tabs-container">
+                    <div class="tab-item active" data-daily-tab="all">全部</div>
+                    <div class="tab-item" data-daily-tab="family">小家日常</div>
+                    <div class="tab-item" data-daily-tab="private">私藏</div>
+                </div>
+                <div id="daily-list" class="feed-list"></div>
+            </section>
+
+            <section id="subscription" class="section">
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <div class="stat-value">¥<span id="sub-total">0</span></div>
+                        <div class="stat-label">本月支出</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="sub-count">0</div>
+                        <div class="stat-label">订阅数量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">¥<span id="sub-daily">0</span></div>
+                        <div class="stat-label">每日成本</div>
+                    </div>
+                </div>
+                <div class="section-header">
+                    <h2>订阅列表</h2>
+                    <button class="add-btn" onclick="showSubscriptionModal()">+ 添加</button>
+                </div>
+                <div id="subscription-list" class="card-list"></div>
+            </section>
+
+            <section id="plan" class="section">
+                <div class="tabs-container">
+                    <div class="tab-item active" data-plan-tab="all">全部</div>
+                    <div class="tab-item" data-plan-tab="family">钱要有安排</div>
+                    <div class="tab-item" data-plan-tab="personal">想出去走走</div>
+                </div>
+                <div id="plan-list" class="card-grid"></div>
+            </section>
+        </main>
+        <button class="fab-btn" onclick="showAddTypeModal()">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay"></div>
+    <div id="modal" class="modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h3 id="modal-title">添加</h3>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div class="modal-footer">
+            <button class="confirm-btn" onclick="submitModal()">确认</button>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal detail-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeDetailModal()">&times;</button>
+            <h3 id="detail-title">详情</h3>
+        </div>
+        <div id="detail-body" class="modal-body"></div>
+        <div class="modal-footer">
+            <button class="confirm-btn" onclick="closeDetailModal()">关闭</button>
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal game-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeGameModal()">&times;</button>
+            <h3>游戏中心</h3>
+        </div>
+        <div id="game-modal-body" class="modal-body">
+            <div class="game-list">
+                <div class="game-item" onclick="startFishingGame()">
+                    <div class="game-cover" style="background: linear-gradient(135deg, #87CEEB 0%, #4CAF50 100%);">
+                        <div class="game-tags">
+                            <span class="game-tag hot">热门</span>
+                        </div>
+                        <img src="xiaomao.jfif" class="game-icon" alt="小猫">
+                    </div>
+                    <div class="game-info">
+                        <div class="game-name">小猫钓鱼</div>
+                        <div class="game-desc">操控小猫钓鱼，看看能钓多少条鱼</div>
+                        <div class="game-rating">
+                            <span class="game-rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="game-rating-value">4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item" onclick="startWhackMoleGame()">
+                    <div class="game-cover" style="background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);">
+                        <div class="game-tags">
+                            <span class="game-tag popular">人气</span>
+                        </div>
+                        <img src="dishu.png" class="game-icon" alt="地鼠">
+                    </div>
+                    <div class="game-info">
+                        <div class="game-name">打地鼠</div>
+                        <div class="game-desc">快速点击钻出来的地鼠，看看你能得多少分</div>
+                        <div class="game-rating">
+                            <span class="game-rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="game-rating-value">4.8</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item" onclick="startTetrisGame()">
+                    <div class="game-cover" style="background: linear-gradient(135deg, #2C3E50 0%, #3498DB 100%);">
+                        <div class="game-tags">
+                            <span class="game-tag new">新上线</span>
+                        </div>
+                        <img src="xiaomao.jfif" class="game-icon" alt="小猫">
+                    </div>
+                    <div class="game-info">
+                        <div class="game-name">小猫俄罗斯方块</div>
+                        <div class="game-desc">控制小猫玩方块，消除得分</div>
+                        <div class="game-rating">
+                            <span class="game-rating-stars">⭐⭐⭐⭐</span>
+                            <span class="game-rating-value">4.5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item" onclick="startMemoryGame()">
+                    <div class="game-cover" style="background: linear-gradient(135deg, #E91E63 0%, #9C27B0 100%);">
+                        <div class="game-tags">
+                            <span class="game-tag hot">热门</span>
+                        </div>
+                        <img src="xiaomao.jfif" class="game-icon" alt="小猫">
+                    </div>
+                    <div class="game-info">
+                        <div class="game-name">小猫记忆翻牌</div>
+                        <div class="game-desc">翻开相同的卡牌配对消除</div>
+                        <div class="game-rating">
+                            <span class="game-rating-stars">⭐⭐⭐⭐⭐</span>
+                            <span class="game-rating-value">4.7</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="game-item" onclick="startStoreGame()">
+                    <div class="game-cover" style="background: linear-gradient(135deg, #FFD700 0%, #FF9800 100%);">
+                        <div class="game-tags">
+                            <span class="game-tag new">新上线</span>
+                        </div>
+                        <img src="xiaomao.jfif" class="game-icon" alt="小猫">
+                    </div>
+                    <div class="game-info">
+                        <div class="game-name">小猫便利店</div>
+                        <div class="game-desc">拖动商品给顾客，经营你的便利店</div>
+                        <div class="game-rating">
+                            <span class="game-rating-stars">⭐⭐⭐⭐</span>
+                            <span class="game-rating-value">4.6</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="fishing-game-modal" class="modal fishing-game-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeFishingGame()">&times;</button>
+            <h3>小猫钓鱼</h3>
+            <div class="score-display">钓到的鱼: <span id="fish-count">0</span>条</div>
+        </div>
+        <div class="modal-body">
+            <canvas id="fishing-canvas" width="600" height="400"></canvas>
+            <div class="game-controls">
+                <p class="game-tip">移动鼠标控制鱼竿方向，点击鼠标垂钓</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="whack-mole-game-modal" class="modal whack-mole-game-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeWhackMoleGame()">&times;</button>
+            <h3>打地鼠</h3>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">得分:</span>
+                    <span class="stat-value" id="mole-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">时间:</span>
+                    <span class="stat-value" id="mole-time">30</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">最高分:</span>
+                    <span class="stat-value" id="mole-highscore">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div id="mole-game-container" class="mole-game-container">
+                <div class="mole-grid" id="mole-grid"></div>
+            </div>
+            <div class="game-controls">
+                <button class="start-game-btn" id="start-mole-btn" onclick="startMoleGame()">开始游戏</button>
+                <p class="game-tip">点击开始游戏，地鼠会从洞里钻出来，快速点击它们得分！</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-result-modal" class="modal game-result-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeGameResult()">&times;</button>
+            <h3>游戏结束</h3>
+        </div>
+        <div class="modal-body">
+            <div class="result-content">
+                <div class="result-icon">🎉</div>
+                <div class="result-text">
+                    <p>你的得分</p>
+                    <div class="final-score" id="final-mole-score">0</div>
+                </div>
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <span class="stat-label">最高分</span>
+                        <span class="stat-value" id="result-highscore">0</span>
+                    </div>
+                    <div class="result-stat">
+                        <span class="stat-label">命中率</span>
+                        <span class="stat-value" id="result-accuracy">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="confirm-btn" onclick="restartMoleGame()">再来一局</button>
+        </div>
+    </div>
+
+    <div id="tetris-game-modal" class="modal tetris-game-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeTetrisGame()">&times;</button>
+            <h3>小猫俄罗斯方块</h3>
+            <div class="tetris-stats">
+                <div class="stat-item">
+                    <span class="stat-label">得分:</span>
+                    <span class="stat-value" id="tetris-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">等级:</span>
+                    <span class="stat-value" id="tetris-level">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">消行:</span>
+                    <span class="stat-value" id="tetris-lines">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="tetris-game-container">
+                <div class="tetris-board-wrapper">
+                    <canvas id="tetris-canvas" width="200" height="400"></canvas>
+                    <div class="tetris-sidebar">
+                        <div class="tetris-next">
+                            <div class="tetris-next-label">下一个</div>
+                            <canvas id="tetris-next-canvas" width="80" height="80"></canvas>
+                        </div>
+                        <div class="tetris-controls">
+                            <div class="tetris-controls-title">操作说明</div>
+                            <div class="tetris-controls-list">
+                                <div>← → 移动</div>
+                                <div>↓ 加速</div>
+                                <div>↑ 旋转</div>
+                                <div>空格 快速下落</div>
+                            </div>
+                        </div>
+                        <button class="start-game-btn" id="start-tetris-btn" onclick="startTetrisGamePlay()">开始游戏</button>
+                    </div>
+                </div>
+                <img id="tetris-cat" src="xiaomao.jfif" alt="小猫">
+                <div class="tetris-mobile-controls">
+                    <div class="tetris-control-row">
+                        <div></div>
+                        <button class="tetris-control-btn" onclick="tetrisRotate()">↻</button>
+                        <div></div>
+                    </div>
+                    <div class="tetris-control-row">
+                        <button class="tetris-control-btn" onclick="tetrisMoveLeft()">←</button>
+                        <button class="tetris-control-btn" onclick="tetrisMoveDown()">↓</button>
+                        <button class="tetris-control-btn" onclick="tetrisMoveRight()">→</button>
+                    </div>
+                    <div class="tetris-control-row">
+                        <div></div>
+                        <button class="tetris-control-btn tetris-drop-btn" onclick="tetrisDrop()">⬇</button>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="memory-game-modal" class="modal memory-game-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeMemoryGame()">&times;</button>
+            <h3>小猫记忆翻牌</h3>
+            <div class="memory-stats">
+                <div class="stat-item">
+                    <span class="stat-label">步数:</span>
+                    <span class="stat-value" id="memory-steps">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">得分:</span>
+                    <span class="stat-value" id="memory-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">配对:</span>
+                    <span class="stat-value" id="memory-pairs">0/8</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="memory-game-container">
+                <div class="memory-board" id="memory-board"></div>
+                <img id="memory-cat" src="xiaomao.jfif" alt="小猫">
+            </div>
+            <div class="memory-controls">
+                <button class="start-game-btn" id="start-memory-btn" onclick="startMemoryGamePlay()">开始游戏</button>
+                <p class="game-tip">点击卡牌翻开，找到两张相同的卡牌即可消除</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="store-game-modal" class="modal store-game-modal">
+        <div class="modal-header">
+            <button class="close-btn" onclick="closeStoreGame()">&times;</button>
+            <h3>小猫便利店</h3>
+            <div class="store-stats">
+                <div class="stat-item">
+                    <span class="stat-label">得分:</span>
+                    <span class="stat-value" id="store-score">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">时间:</span>
+                    <span class="stat-value" id="store-time">60</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">顾客:</span>
+                    <span class="stat-value" id="store-customers">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+            <div class="store-game-container">
+                <div class="store-shelf">
+                    <div class="shelf-item" draggable="true" data-item="icecream">
+                        <span class="shelf-icon">🍦</span>
+                        <span class="shelf-name">冰淇淋</span>
+                    </div>
+                    <div class="shelf-item" draggable="true" data-item="cake">
+                        <span class="shelf-icon">🍰</span>
+                        <span class="shelf-name">蛋糕</span>
+                    </div>
+                    <div class="shelf-item" draggable="true" data-item="meat">
+                        <span class="shelf-icon">🥩</span>
+                        <span class="shelf-name">肉</span>
+                    </div>
+                    <div class="shelf-item" draggable="true" data-item="fish">
+                        <span class="shelf-icon">🐟</span>
+                        <span class="shelf-name">鱼</span>
+                    </div>
+                </div>
+                
+                <div class="store-counter">
+                    <div class="counter-glass"></div>
+                </div>
+                
+                <div class="store-customers-area" id="store-customers-area">
+                    <div class="customer-queue">
+                        <div class="customer-waiting">等待区</div>
+                    </div>
+                </div>
+                
+                <img id="store-cat" src="xiaomao.jfif" alt="小猫店员">
+            </div>
+            
+            <div class="store-controls">
+                <button class="start-game-btn" id="start-store-btn" onclick="startStoreGamePlay()">开始营业</button>
+                <p class="game-tip">拖动货架上的商品给需要的顾客，满足他们的需求！</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
